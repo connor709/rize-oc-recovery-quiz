@@ -83,19 +83,21 @@ h1, h2, h3, h4 {
 /* ─── HERO ─── */
 .hero {
   padding: 160px 0 100px;
-  background: linear-gradient(170deg, var(--light) 0%, #eef0f2 40%, #e8ebe9 100%);
+  background: linear-gradient(170deg, rgba(44,48,46,0.75) 0%, rgba(44,48,46,0.55) 50%, rgba(124,137,139,0.45) 100%),
+    url('https://rizeoc.com/wp-content/uploads/2026/02/luxury-healing-space.jpg') center/cover no-repeat;
+  background-attachment: fixed;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 .hero::before {
   content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(217,138,83,0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217,138,83,0.12) 0%, transparent 70%);
   border-radius: 50%;
 }
 .hero::after {
   content: ''; position: absolute; bottom: -30%; left: -10%; width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(124,137,139,0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(124,137,139,0.1) 0%, transparent 70%);
   border-radius: 50%;
 }
 .hero-content { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
@@ -106,13 +108,15 @@ h1, h2, h3, h4 {
 }
 .hero h1 {
   font-size: clamp(2.4rem, 5vw, 3.8rem);
-  color: var(--dark); margin-bottom: 24px;
+  color: var(--white); margin-bottom: 24px;
   font-weight: 300;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
 }
 .hero h1 em { font-style: italic; color: var(--copper); }
 .hero-sub {
-  font-size: 17px; color: var(--sage); line-height: 1.8;
+  font-size: 17px; color: rgba(255,255,255,0.88); line-height: 1.8;
   max-width: 600px; margin: 0 auto 40px; font-weight: 300;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
 }
 .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
@@ -218,6 +222,47 @@ h1, h2, h3, h4 {
 .program-card h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: 8px; font-weight: 400; }
 .program-duration { font-size: 13px; color: var(--copper); font-weight: 500; margin-bottom: 12px; }
 .program-card p { font-size: 14px; color: var(--sage); line-height: 1.7; font-weight: 300; }
+
+/* ─── GALLERY ─── */
+.gallery-section { padding: 100px 0; background: var(--dark); position: relative; overflow: hidden; }
+.gallery-section::before {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, rgba(217,138,83,0.05) 0%, transparent 60%);
+}
+.gallery-section .container { position: relative; z-index: 1; }
+.gallery-section .section-header h2 { color: var(--white); }
+.gallery-section .section-header p { color: rgba(255,255,255,0.65); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 280px 280px;
+  gap: 16px;
+}
+.gallery-item {
+  position: relative; overflow: hidden; border-radius: 10px;
+}
+.gallery-item-large { grid-row: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(44,48,46,0.85));
+  padding: 40px 24px 20px; opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+.gallery-caption span {
+  font-family: var(--font-heading); font-size: 1.2rem;
+  color: var(--white); font-style: italic;
+}
+@media(max-width:768px) {
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .gallery-item-large { grid-row: span 1; }
+  .gallery-item img { height: 240px; }
+}
 
 /* ─── ACCREDITATIONS ─── */
 .accreditations {
@@ -341,12 +386,14 @@ h1, h2, h3, h4 {
 .results-container { max-width: 760px; margin: 0 auto; }
 .results-header {
   text-align: center; margin-bottom: 48px;
-  padding: 48px 36px;
-  background: var(--white);
+  padding: 56px 36px;
+  background: linear-gradient(170deg, rgba(44,48,46,0.82), rgba(124,137,139,0.6)),
+    url('https://rizeoc.com/wp-content/uploads/2026/02/california-beach.jpg') center/cover no-repeat;
   border-radius: 12px;
-  border: 1px solid rgba(124,137,139,0.1);
   position: relative; overflow: hidden;
 }
+.results-header h1, .results-header p { color: var(--white); }
+.results-header h1 em { color: var(--copper); }
 .results-header::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
   background: linear-gradient(90deg, var(--copper), var(--sage));
@@ -532,10 +579,10 @@ body.results-active .quiz-section { display: none; }
 <nav class="navbar" id="navbar">
   <div class="container">
     <a href="https://rizeoc.com/" class="navbar-logo">
-      <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize Treatment Center">
+      <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize Treatment Center">
     </a>
     <div class="navbar-right">
-      <a href="tel:9497855163" class="navbar-phone">(949) 785-5163</a>
+      <a href="tel:9494612620" class="navbar-phone">(949) 461-2620</a>
       <button class="btn btn-copper" onclick="startQuiz()">Begin Assessment</button>
     </div>
   </div>
@@ -553,7 +600,7 @@ body.results-active .quiz-section { display: none; }
         <p class="hero-sub">In just a few minutes, this confidential assessment will illuminate the level of care best suited to your healing. At Rize, recovery is not a departure from your life &mdash; it is a return to it.</p>
         <div class="hero-ctas">
           <button class="btn btn-copper btn-lg" onclick="startQuiz()">Take the First Step</button>
-          <a href="tel:9497855163" class="btn btn-outline btn-lg">Call (949) 785-5163</a>
+          <a href="tel:9494612620" class="btn btn-outline btn-lg">Call (949) 461-2620</a>
         </div>
       </div>
     </div>
@@ -661,6 +708,31 @@ body.results-active .quiz-section { display: none; }
     </div>
   </section>
 
+  <!-- FACILITY GALLERY -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Our Spaces</div>
+        <h2>Healing Happens in Beautiful Spaces</h2>
+        <p>Thoughtfully designed environments in Orange County that nurture restoration of mind, body, and spirit.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-item-large">
+          <img src="https://rizeoc.com/wp-content/uploads/2026/02/luxury-healing-space.jpg" alt="Rize luxury healing environment" loading="lazy">
+          <div class="gallery-caption"><span>Therapeutic Living Space</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://rizeoc.com/wp-content/uploads/2026/02/california-beach.jpg" alt="Orange County coastline near Rize" loading="lazy">
+          <div class="gallery-caption"><span>Steps from the California Coast</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://rizeoc.com/wp-content/uploads/2026/02/1c13af58-1d4c-45eb-801a-17fc99b79b44-1024x559.webp" alt="Rize PHP program facility" loading="lazy">
+          <div class="gallery-caption"><span>Clinical Program Facilities</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ACCREDITATIONS -->
   <section class="accreditations">
     <div class="container">
@@ -696,7 +768,7 @@ body.results-active .quiz-section { display: none; }
   <div class="container">
     <div class="quiz-container">
       <div class="quiz-header">
-        <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize">
+        <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize">
         <div class="progress-wrap">
           <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
           <div class="progress-text" id="progressText">Question 1 of 12</div>
@@ -721,15 +793,15 @@ body.results-active .quiz-section { display: none; }
   <div class="container">
     <div class="footer-inner">
       <a href="https://rizeoc.com/" class="footer-logo">
-        <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize Treatment Center">
+        <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize Treatment Center">
       </a>
       <div class="footer-links">
         <a href="https://rizeoc.com/">Website</a>
-        <a href="tel:9497855163">Contact</a>
+        <a href="tel:9494612620">Contact</a>
         <a href="https://rizeoc.com/">Programs</a>
         <a href="https://rizeoc.com/">About</a>
       </div>
-      <a href="tel:9497855163" class="footer-phone">(949) 785-5163</a>
+      <a href="tel:9494612620" class="footer-phone">(949) 461-2620</a>
       <p class="footer-disclaimer">This assessment is intended for informational purposes only and does not constitute a clinical diagnosis. All information provided is strictly confidential and protected under HIPAA regulations. Rize Treatment Center is a licensed and accredited behavioral health facility. Individual results and recommended levels of care may vary based on clinical evaluation.</p>
       <p class="footer-samhsa">If you are in crisis, please call the SAMHSA National Helpline: <a href="tel:18006624357">1-800-662-4357</a> (free, confidential, 24/7).</p>
       <p class="footer-copy">&copy; 2026 Rize Treatment Center. All rights reserved.</p>
@@ -1043,7 +1115,7 @@ function calculateResults() {
 function getHotResult() {
   return `
     <div class="results-header fade-in-up">
-      <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize">
+      <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize">
       <h1>Your Healing Begins Now &mdash;<br><em>We're Ready When You Are</em></h1>
       <p>Based on your responses, you would benefit from an immersive, clinically intensive program. This is not something to face alone, and you do not have to. Our sanctuary is prepared, and our clinical team is standing by.</p>
     </div>
@@ -1063,10 +1135,10 @@ function getHotResult() {
       <h3>Speak With Our Admissions Team</h3>
       <p>A confidential conversation with someone who understands. Available 24/7, with same-day or next-day admissions often available. Private car service from LAX or Burbank.</p>
       <div class="cta-btns">
-        <a href="tel:9497855163" class="btn btn-copper btn-lg">Call (949) 785-5163</a>
+        <a href="tel:9494612620" class="btn btn-copper btn-lg">Call (949) 461-2620</a>
         <a href="https://rizeoc.com/" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:var(--white);">Start Online Form</a>
       </div>
-      <a href="tel:9497855163" class="phone-link">
+      <a href="tel:9494612620" class="phone-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         Available 24/7
       </a>
@@ -1146,7 +1218,7 @@ function getHotResult() {
 function getWarmResult() {
   return `
     <div class="results-header fade-in-up">
-      <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize">
+      <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize">
       <h1>Let's Design Your Personal<br><em>Path to Healing</em></h1>
       <p>Your responses reflect someone who recognizes that something needs to change &mdash; and that recognition itself is a profound act of courage. Several pathways may be right for you, and our clinical team can help illuminate which one aligns with where you are today.</p>
     </div>
@@ -1166,9 +1238,9 @@ function getWarmResult() {
       <h3>Schedule Your Clinical Assessment</h3>
       <p>A no-pressure conversation to explore your options with a member of our admissions team. Confidential, compassionate, and always on your timeline.</p>
       <div class="cta-btns">
-        <a href="tel:9497855163" class="btn btn-copper btn-lg">Call (949) 785-5163</a>
+        <a href="tel:9494612620" class="btn btn-copper btn-lg">Call (949) 461-2620</a>
       </div>
-      <a href="tel:9497855163" class="phone-link">
+      <a href="tel:9494612620" class="phone-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         Available 24/7
       </a>
@@ -1231,7 +1303,7 @@ function getWarmResult() {
 function getColdResult() {
   return `
     <div class="results-header fade-in-up">
-      <img src="https://res.cloudinary.com/djox322kc/image/upload/q_auto:best,w_800/v1773205095/ydtisd4rlmqyzje9yxfn.png" alt="Rize">
+      <img src="https://rizeoc.com/wp-content/uploads/2026/02/rize-logo-1024x360.png" alt="Rize">
       <h1>Understanding the Journey<br><em>Toward Healing</em></h1>
       <p>That you are here, seeking information, speaks to a quiet wisdom within you. The path toward healing does not demand urgency &mdash; it asks only for honesty. We are here whenever you are ready to take the next step, however small it may be.</p>
     </div>
@@ -1273,7 +1345,7 @@ function getColdResult() {
       <p>There is no expiration on the invitation to heal. Whether today, next month, or next year &mdash; Rize will be here.</p>
       <div class="cta-btns">
         <a href="https://rizeoc.com/" class="btn btn-copper btn-lg">Explore Rize</a>
-        <a href="tel:9497855163" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:var(--white);">Call (949) 785-5163</a>
+        <a href="tel:9494612620" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:var(--white);">Call (949) 461-2620</a>
       </div>
     </div>
 
